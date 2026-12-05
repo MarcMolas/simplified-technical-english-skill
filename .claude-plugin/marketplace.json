@@ -1,0 +1,14 @@
+{
+  "name": "simplified-technical-english",
+  "owner": { "name": "Marc Molas" },
+  "description": "One unofficial skill for writing and reviewing technical text in Simplified Technical English.",
+  "plugins": [
+    {
+      "name": "simplified-technical-english",
+      "source": "./",
+      "description": "Writes and reviews technical text to a paraphrase of the ASD-STE100 rules, Issue 9, with rule-cited findings. Not endorsed by ASD or the STEMG.",
+      "category": "productivity",
+      "keywords": ["agent-skills", "technical-writing", "controlled-language"]
+    }
+  ]
+}

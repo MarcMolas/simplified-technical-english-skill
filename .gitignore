@@ -1,0 +1,6 @@
+# Never commit a PDF. The ASD-STE100 standard is copyrighted by ASD and its terms
+# forbid redistribution, so a local copy of it must never enter this repository.
+*.pdf
+
+.DS_Store
+.claude/
