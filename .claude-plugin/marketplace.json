@@ -1,14 +1,20 @@
 {
   "name": "simplified-technical-english",
-  "owner": { "name": "Marc Molas" },
-  "description": "One unofficial skill for writing and reviewing technical text in Simplified Technical English.",
+  "owner": {
+    "name": "Marc Molas"
+  },
+  "description": "Simplified Technical English for Claude: the writing standard of aircraft manuals, applied to your documentation.",
   "plugins": [
     {
       "name": "simplified-technical-english",
       "source": "./",
-      "description": "Writes and reviews technical text to a paraphrase of the ASD-STE100 rules, Issue 9, with rule-cited findings. Not endorsed by ASD or the STEMG.",
+      "description": "Writes and reviews technical text to the 53 rules of ASD-STE100 Issue 9, with rule-cited findings and word checks against your own copy of the standard.",
       "category": "productivity",
-      "keywords": ["agent-skills", "technical-writing", "controlled-language"]
+      "keywords": [
+        "agent-skills",
+        "technical-writing",
+        "controlled-language"
+      ]
     }
   ]
 }

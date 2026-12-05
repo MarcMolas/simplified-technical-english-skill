@@ -1,84 +1,87 @@
-# Simplified Technical English skill
+# Simplified Technical English
 
-## What this is
+A Claude skill that makes technical documentation read like a flight manual.
 
-One unofficial skill for Claude. It helps write and review technical text in ASD-STE100 Simplified Technical English (STE), following the rules of Issue 9 (January 2025). The skill is in [`skills/simplified-technical-english/SKILL.md`](skills/simplified-technical-english/SKILL.md), with its reference files in [`skills/simplified-technical-english/references/`](skills/simplified-technical-english/references/).
+The aerospace industry writes its maintenance manuals in **ASD-STE100 Simplified Technical English**: one meaning per word, 20 words per instruction, one command per sentence. A technician reads the step once and does the right thing, in any country.
 
-It works in two modes:
+Most documentation fails the other way. Three actions in one sentence. The passive voice. A warning that warns of nothing. Three names for the same part. This skill applies the full standard to your text, all 53 rules of Issue 9:
 
-- **Write.** From the facts you give (steps, values, parts, tools, risks), it writes a procedure, a description, or a safety instruction that follows the STE writing rules. It lists the status of each content word, the technical nouns and verbs it used, and the questions it could not answer.
-- **Review.** It checks existing text against the rules and returns a findings table. Each finding cites a rule number, the original text, the problem, and a rewrite. Then it gives the full rewritten text.
-
-## What it is not
-
-- It is not the standard. It contains a paraphrase of the writing rules in its own words, with its own examples. It does not contain the dictionary.
-- It is not a certified checker, and it does not produce a formal statement of compliance for a contract, a customer, or an authority.
-- It is not endorsed by, affiliated with, or reviewed by ASD or the STE Maintenance Group (STEMG).
-- It does not replace a qualified person. Its output is AI-assisted and can contain errors. The STEMG position paper ["ASD-STE100 Simplified Technical English and Artificial Intelligence (AI)"](https://www.asd-europe.org/news-media/publications/asd-position-papers/asd-ste100-simplified-technical-english-and-artificial-intelligence-ai/) says that AI tools can support STE work, that the standard comes first, and that human review stays necessary. This skill follows that position.
-- It is not a style guide and not an English course. STE works beside a house style guide, and it assumes that the writer already writes correct English.
-
-## What you need
-
-- **Your own copy of the standard.** ASD-STE100 is available free of charge through the STEMG website, asd-ste100.org. The document's own terms govern how you may use and reproduce it. Give the skill the path to your PDF and it checks vocabulary against it.
-- **Without a copy,** the skill still applies the writing rules. It uses a short starter list of well-known word pairs and your project glossary, and it marks every other content word as "not verified".
-- **Optional:** your project glossary of technical nouns and verbs, your house style guide, and the issue your project must meet.
+- **One word, one meaning** - each word checked in the STE dictionary, in your own copy of the standard
+- **Hard sentence limits** - 20 words per instruction, 25 per description, counted with the rules of the standard
+- **One instruction per sentence** - sequences become numbered steps
+- **Imperative commands, active voice** - "Close the valve", never "the valve should be closed"
+- **Safety instructions that work** - the command first, then the risk and what it can cause
+- **A project word list** - each word decided once, so 40 documents use the same terms
+- **A rule number on every finding** - you see which rule each sentence breaks
 
 ## Install
 
-### As a Claude Code plugin
+```bash
+git clone https://github.com/MarcMolas/simplified-technical-english-skill.git
+cp -r simplified-technical-english-skill/skills/simplified-technical-english ~/.claude/skills/
+```
+
+Or as a Claude Code plugin:
 
 ```
 /plugin marketplace add MarcMolas/simplified-technical-english-skill
 /plugin install simplified-technical-english@simplified-technical-english
 ```
 
-### Manual copy
+## Use
 
-From a local copy of this repository, copy the skill folder into your user-level skills directory:
+Ask in plain words. The skill triggers on its own:
 
-```bash
-mkdir -p ~/.claude/skills
-cp -r skills/simplified-technical-english ~/.claude/skills/
+```
+Rewrite this maintenance procedure in Simplified Technical English.
 ```
 
-## How to use it
+```
+Review docs/runbook.md against STE. My copy of the standard is at ~/standards/ASD-STE100.pdf
+```
 
-Ask in plain words. The skill starts when the request is about STE or controlled English for technical text. Examples:
+```
+Rewrite the 40 procedures in docs/procedures/ in STE and keep the word list in docs/ste-word-list.md
+```
 
-- "Rewrite this maintenance procedure in Simplified Technical English."
-- "Review this procedure against STE and list each finding with its rule number. My copy of the standard is at ~/Documents/standards/ASD-STE100-Issue9.pdf."
-- "Check this warning and its two notes against the STE safety rules."
-- "We have 40 work instructions in docs/procedures/. Rewrite them in STE with my copy of the standard at ~/Documents/standards/ASD-STE100-Issue9.pdf, and keep the project word list in docs/ste-word-list.md."
+Two modes:
+- **Write** - from your facts (steps, values, parts, risks) to finished STE text
+- **Review** - a findings table with the rule each sentence breaks, then the full rewrite
 
-For a whole documentation set, the skill does the first two or three documents, builds the word list and the glossary candidates from them, and asks you to approve the candidates before it continues.
+For a documentation set, the skill does two or three documents first, builds the word list from them, and asks you to approve the technical terms before it does the rest.
 
-The skill assists the person who writes. It does not replace the author or the review.
+## Example
 
-Every delivery ends with a status line. It says which rules were applied, whether vocabulary was checked against your copy, that the result is not an official compliance check, and that the text is AI-assisted and a qualified person must review it before use.
+**Before** (one 20-word step, and a warning):
 
-## How vocabulary checking works
+> 1. Switch off the power unit, wait until the pressure gauge is showing zero and then lock out the main isolator.
+>
+> WARNING: Hydraulic fluid may be hot and under pressure, so care should be taken.
 
-- **Page lookups in your copy.** The skill has a table of PDF page numbers for each dictionary letter in Issue 9. For each word it reads only the pages it needs, and it reads the entry there. It does not extract, convert, or store the text of the document.
-- **The project word list.** Each lookup is recorded once, in a file that you keep in your project: the word, the part of speech, the decision, the replacement, the issue, and the page. The list records decisions, never dictionary entries, definitions, or example sentences. A second table holds the project glossary of technical nouns and verbs, with their categories.
-- **Statuses.** With a copy, each content word is approved, replaced, a technical noun, a technical verb, or not verified. Without a copy, each content word is in the starter list, in the glossary, a glossary candidate, or not verified. A word is never reported as approved from memory.
+**After** (longest instruction: 18 words):
 
-## Limits
+> WARNING: Do not open the filter housing if the fluid is hot or if the pressure is not zero. Hot fluid at high pressure can cause injury.
+>
+> 1. Set the power switch of the power unit to OFF.
+> 2. Wait until the pressure gauge shows zero.
+> 3. Lock the main isolator in the OFF position.
 
-- The rules, rule numbers, and page table follow Issue 9 (January 2025). Check asd-ste100.org for a newer issue. For another issue, the page table must be rechecked before lookups, and rule numbers can differ.
-- The worked examples come from one hardware domain: a hydraulic power unit on a packaging line. The rules apply to any field, but you will need your own glossary for yours.
-- Vocabulary checking is only as good as the copy. A missing copy, an unreadable page, or a different issue leaves words "not verified".
-- The output is AI-assisted. Automated checks vary in accuracy. A qualified person must review the text before use, and must do so wherever compliance matters.
+Same facts. One command per step. A warning that says what to do.
 
-## Legal notice
+The review names the rule behind each change: 5.2 (three instructions in one sentence), 3.2 (a progressive tense), 9.3 (two phrasal verbs that the dictionary does not approve), 7.2 and 7.3 (a warning with no command and no consequence).
 
-The ASD-STE100 standard is the property of ASD (Aerospace, Security and Defence Industries Association of Europe). "ASD-STE100" is a registered EU trademark of ASD. This repository is not affiliated with or endorsed by ASD or the STEMG. It contains no copy of the standard, its dictionary, its definitions, or its examples. The full notice, including what the repository contains that relates to the standard and how rights holders can raise a concern, is in [NOTICE.md](NOTICE.md).
+## The dictionary
 
-## Contributing
+STE is two things: the writing rules and a dictionary of 875 approved words. The rules are in this skill. The dictionary is in the standard, free of charge at [asd-ste100.org](https://www.asd-ste100.org). Give the skill the path to your copy and it checks each word at the source. Without a copy, it applies all the writing rules and marks the words it cannot confirm.
 
-Contributions are welcome within strict rules: never add the standard's PDF or any text, dictionary entry, definition, or example taken from it. Paraphrase, write original examples, and cite rule numbers, not rule text. The full rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+## What it will not do
 
-## Licence
+It does not invent a torque value to complete a sentence, it asks. It does not drop a condition or a limit to get under 20 words, it splits the sentence. It does not call a word approved from memory. It does not touch marketing copy, which needs the persuasion that STE removes.
 
-MIT, see [LICENSE](LICENSE). The licence covers only the original text of this repository. It grants no rights in the standard or in the ASD-STE100 trademark.
+## Attribution
 
-The structure of the skill follows the skill authoring conventions of the rampstackco/claude-skills catalogue (MIT).
+ASD-STE100 Simplified Technical English is a standard and a registered trademark of ASD, the Aerospace, Security and Defence Industries Association of Europe. This is an independent skill, not the official standard, and it contains no copy of the standard or of its dictionary. The rules are in the skill's own words, with its own examples. The details are in [NOTICE.md](NOTICE.md). The structure of the skill follows the authoring conventions of the rampstackco/claude-skills catalogue (MIT).
+
+## License
+
+MIT © Marc Molas

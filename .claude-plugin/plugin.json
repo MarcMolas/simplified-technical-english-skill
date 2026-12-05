@@ -1,8 +1,16 @@
 {
   "name": "simplified-technical-english",
-  "description": "Unofficial skill that writes and reviews technical text to a paraphrase of the ASD-STE100 Simplified Technical English rules, Issue 9. Vocabulary is checked only against the user's own copy of the standard.",
+  "description": "Makes Claude write and review technical documentation in ASD-STE100 Simplified Technical English: one meaning per word, 20 words per instruction, and findings that cite the rule. An independent project.",
   "version": "0.1.0",
-  "author": { "name": "Marc Molas" },
+  "author": {
+    "name": "Marc Molas"
+  },
   "license": "MIT",
-  "keywords": ["agent-skills", "claude-skills", "technical-writing", "controlled-language", "simplified-technical-english"]
+  "keywords": [
+    "agent-skills",
+    "claude-skills",
+    "technical-writing",
+    "controlled-language",
+    "simplified-technical-english"
+  ]
 }
