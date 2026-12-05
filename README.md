@@ -84,4 +84,4 @@ ASD-STE100 Simplified Technical English is a standard and a registered trademark
 
 ## License
 
-MIT © Marc Molas
+MIT © Marc Molas, [marc@mintid.net](mailto:marc@mintid.net)
