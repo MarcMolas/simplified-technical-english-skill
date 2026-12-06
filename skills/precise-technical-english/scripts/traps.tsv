@@ -1,0 +1,90 @@
+id	direction	pattern	counter	note
+due	forward	\bdue\b(?!\s+to\b|\s+process\b|\s+diligence\b)	\bdue\b	'due' states a schedule or a deadline ('is due before the release'); 'must' or 'is required' turns the date into an obligation.
+cover	forward	\bcover(s|ed|ing)?\b	\bcover(s|ed|ing)?\b	What a signature, a test, an audit, a warranty, or a rule 'covers' is its exact scope; 'includes' or 'contains' can say less or more.
+depend	forward	\bdepend(s|ed|ing|ent|ence|ency|encies)?\b|\brel(y|ies|ied|ying)\s+on\b	\bdepend\w*|\brel(y|ies|ied|ying)\b	'depends on' or 'relies on' states that one thing needs the other to work correctly; 'uses' only says that it calls it.
+learn	forward	\blearn(s|ed|t)?\b|\bobserv(e|es|ed)\b	\blearn\w*|\bobserv\w*	'learns' or 'observes' means that a party comes to know a fact at that moment; 'knows' says that it already had the fact.
+independent	forward	\bindependent\b	\bindependent\b	An 'independent' party, audit, or component has no relation with or control by the other; 'independently' and 'separately' only say that it acts apart.
+durable	forward	\bdurabl\w*|\bpersistent\b|\bpersistence\b	\bdurabl\w*|\bpersist\w*	'durable' or 'persistent' data survives a restart or a failure; 'permanent' says that it can never be removed.
+final	forward	\bfinal\b	\bfinal\b	'final' means definitive (it will not change); 'last' only gives a position in an order.
+current	forward	\bcurrent\b	\bcurrent\b	'current' means valid now; 'last', 'latest', or 'newest' gives an order in time, and the newest item is not always the current one.
+normative	forward	\b(non-)?normative\b	\bnormative\b	'normative' text defines conformance and also contains recommendations and options; 'mandatory' makes all of it an obligation.
+binding	forward	\bbinding\b	\bbinding\b	'binding' means that a text has legal or contractual force; 'mandatory' means that an action must be done.
+supervise	forward	\bsupervis\w*|\boversee\w*|\boversight\b	\bsupervis\w*|\boversee\w*|\boversight\b	'supervise' and 'oversee' include the authority to direct or to stop; 'monitor' only observes.
+track	forward	\btrack(s|ed|ing)?\b	\btrack(s|ed|ing)?\b	'track' follows one identified item or person across events, which matters in privacy text; 'monitor' watches a system or a value.
+several	forward	\bseveral\b	\bseveral\b	'several' is more than two and not many, and a rewrite keeps 'several'; 'some' can be read as one or two; if the number matters, it is a question for the owner.
+exact	forward	\bexact(ly)?\b|\bprecise(ly)?\b	\bexact\w*|\bprecise\w*	'exact' or 'precise' means no deviation or a fine resolution; 'accurate' means close to the true value; 'exactly' is not 'only'.
+accuracy	forward	\baccura(te|tely|cy)\b	\baccura\w*	'accuracy' is closeness to the true value; 'precision' is repeatability or resolution.
+stale	forward	\bstale\b	\bstale\b	'stale' data is older than its freshness limit and can still be valid; 'expired' means that its validity ended.
+interim	forward	\binterim\b|\bprovisional\w*	\binterim\b|\bprovisional\w*	'interim' and 'provisional' name a state that waits for a final decision; 'temporary' only says that it ends.
+placeholder	forward	\bplaceholders?\b	\bplaceholders?\b	A 'placeholder' marks a value that is not known yet; 'temporary value' suggests a known value that will change.
+warrant	forward	\bwarrant(s|ed)?\b|\bjustif(y|ies|ied)\b	\bwarrant\w*|\bjustif\w*	'warrants' or 'justifies' means that there is a good reason for something; 'requires' or 'is necessary' makes it an obligation.
+analogous	forward	\banalog(ous|ue|ues)\b	\banalog\w*	'analogous' means similar in function; 'equivalent' claims equal value or effect.
+bounded	forward	\bbounded\b	\bbounded\b|\bupper bound\b|\bat most\b|\bno more than\b	'bounded' means that a limit exists; 'small' or 'limited' states a size or a restriction instead.
+jointly	forward	\bjoint(ly)?\b	\bjoint(ly)?\b	'jointly' means that the parties must act together and none can act alone; 'together' can mean only at the same time or in one group.
+nobody	forward	\bnobody\b|\bno one\b|\bno party\b	\bnobody\b|\bno one\b|\bno party\b|\bno entity\b	'nobody' or 'no party' includes organizations and systems; 'no person' can be read as natural persons only.
+suspend	forward	\bsuspen(d|ds|ded|ding|sion|sions)\b	\bsuspen\w*	'suspended' means stopped for a time and able to resume; 'stopped' does not say that it can resume.
+expected	forward	\bexpected\b|\bprobabl[ey]\b|\blikely\b	\bexpected\b|\bprobabl\w*|\blikely\b	'expected' and 'probable' are stronger than 'possible'; check that the rewrite kept the strength of the statement.
+explicit	forward	\bexplicit(ly)?\b|\bexpress(ly)?\b(?!\s+(as|in)\b)	\bexplicit\w*|\bexpress(ly)?\b	'explicit' means stated directly, not implied; 'clear' means easy to understand, and a clear statement can be implicit.
+raw	forward	\braw\b	\braw\b|\bunprocessed\b	'raw' data has not been processed, filtered, or encrypted; dropping 'raw' widens the statement to all data.
+enforce	forward	\benforc\w*	\benforc\w*	'enforce' means that a component actively prevents a violation; 'make mandatory' or 'require' only states a rule.
+may	forward	(?-i:\bmay\b)	(?-i:\bmay\b)|\bpermit\w*|\ballow\w*|\bmight\b|\bpossibl\w*	The original has 'may' and the rewrite has fewer: decide between permission ('is permitted to', or 'may' under a keyword convention) and possibility ('might'); do not write 'can', which states a capability.
+should	forward	(?-i:\bshould\b)	(?-i:\bshould\b)|\brecommend\w*	Lowercase 'should' is a recommendation or an expectation; it must not become 'must' (an obligation) or a plain fact.
+shall	forward	(?-i:\bshall\b)	(?-i:\bshall\b)	In a contract or a standard 'shall' binds a party; keep it as the document uses it, because 'will' states a plan or a prediction and 'must' may follow another convention.
+ensure	forward	\bensur(e|es|ed|ing)\b	\bensur\w*|\bguarant\w*	'ensure' means to make something certain; 'check' only tests it and can find that it is not so.
+verify	forward	\bverif(y|ies|ied|ying|ication)\b	\bverif\w*	Projects and standards define 'verify' and 'validate' differently: never swap one for the other; the glossary decides.
+validate	forward	\bvalidat(e|es|ed|ing|ion)\b	\bvalidat\w*	Projects and standards define 'validate' and 'verify' differently: never swap one for the other; the glossary decides.
+revoke	forward	\brevo(ke|kes|ked|king|cation|cations)\b	\brevo\w*	'revoke' is an active, permanent cancellation by a party; 'expire' happens at a set time and 'suspend' can be reversed.
+expire	forward	\bexpir(e|es|ed|ing|y|ation)\b	\bexpir\w*	'expires' happens at a set time without an action; 'revoked' needs an action of a party.
+anonymous	forward	\banonym\w*	\banonym\w*	'anonymous' means that no identity can be linked; 'pseudonymous' means a stable alias that can be linked.
+pseudonymous	forward	\bpseudonym\w*	\bpseudonym\w*	'pseudonymous' means a stable, linkable alias; 'anonymous' means no link to an identity.
+guarantee	forward	\bguarant\w*	\bguarant\w*	A 'guarantee' holds in all cases; 'property' or 'feature' only describes and is weaker.
+closed	forward	\bclos(e|es|ed|ing|ure)\b	\bclos(e|es|ed|ing|ure)\b	'closed' is a state of an issue, a window, or a port; 'completed' says that the work was done, and an item can be closed without completion.
+delivered	forward	\bdeliver\w*	\bdeliver\w*	'delivered' means that the item reached the recipient; 'sent' or 'supplied' does not say that it arrived.
+comprise	forward	\bcompris(e|es|ed|ing)\b|\bconsist(s|ed|ing)?\s+of\b	\bcompris\w*|\bconsist\w*|\b(is|are)\s+made\s+up\s+of\b	'comprises' or 'consists of' gives the complete list; 'includes' gives a partial one.
+failover	forward	\bfail-?overs?\b	\bfail-?overs?\b	'failover' is the automatic switch to a standby after a failure; 'switchover' is planned, and 'recovery' restores the service.
+deprecated	forward	\bdeprecat\w*	\bdeprecat\w*	'deprecated' still works but is discouraged and may be removed later; 'removed', 'obsolete', or 'retired' says that it is gone or out of use.
+idempotent	forward	\bidempoten\w*	\bidempoten\w*	An 'idempotent' operation has the same effect when it is repeated; a 'safe' or 'read-only' operation changes nothing at all.
+indemnify	forward	\bindemnif\w*	\bindemnif\w*	'indemnify' means to compensate another party for its loss or liability; 'be liable for' or 'pay' changes who owes what to whom.
+abort	forward	\babort\w*	\babort\w*	'abort' ends an operation at once without completing it; 'cancel' is an orderly stop that a party requests.
+concurrent	forward	\bconcurren\w*	\bconcurren\w*	'concurrent' means overlapping in time, possibly interleaved on one resource; 'parallel' means at the same time on separate resources, and 'simultaneous' at the same instant.
+pseudo-random	forward	\bpseudo-?random\w*	\bpseudo-?random\w*	'pseudo-random' values come from a deterministic generator; 'random' claims true randomness.
+threat	forward	\bthreats?\b	\bthreats?\b	A 'threat' is a potential cause of harm; a 'risk' is the likelihood and the impact of harm.
+compatible	forward	\bcompatib\w*	\bcompatib\w*	'compatible' means that it works with something; 'compliant' means that it meets a standard or a rule.
+restart	forward	\brestart\w*	\brestart\w*	'restart' applies to a process or a service; 'reboot' restarts the whole machine.
+provision	forward	\bprovision(s|ed|ing)?\b	\bprovision\w*	'provision' creates and allocates a resource; 'configure' sets the parameters of a resource that exists (check also the noun 'provision', a clause of a contract).
+notify	forward	\bnotif(y|ies|ied|ying|ication|ications)\b	\bnotif\w*	'notify' is a formal message, often with a duty and a time limit; 'inform' is general.
+approve	forward	\bapprov(e|es|ed|ing|al|als)\b	\bapprov\w*	'approve' accepts a decision or a document; 'authorize' grants a permission to act.
+then-added	reverse	\bthen\b	\bafter\w*|\bnext\b|\bsubsequently\b|\blater\b|\bonce\b|\bwhen\b|\bbefore\b|\bfollowing\b	The rewrite has more 'then' than the original has words of time order: 'then' adds a sequence that the original may not state.
+cause-added	reverse	\bthus\b|\btherefore\b|\bhence\b|\bconsequently\b|\bas a result\b|\bbecause\b|\bso\b(?!\s+that)	\bsince\b|\bdue to\b|\bowing to\b|\bfor this reason\b	The rewrite has more words of cause than the original: 'thus', 'therefore', 'because', and 'so' add a cause or a result that the original may not state.
+only-added	reverse	\bonly\b	\bsolely\b|\bexclusively\b|\balone\b|\bnothing but\b|\bno other\b|\bexactly\b|\bsingle\b|\bsole\b|\bmerely\b|\bjust\b|\bnever\b|\bnothing\b|\blimited to\b|\bunless\b|\bexcept\w*	The rewrite has more 'only' than the original has words of restriction: 'only' adds a restriction; check its scope too.
+must-added	reverse	(?-i:\bmust\b)	(?-i:\bshall\b)|\brequir\w*|\bneed\w*|\bnecessary\b|\bhas to\b|\bhave to\b|\bis to\b|\bare to\b|\bobligat\w*|\bmandatory\b	The rewrite has more lowercase 'must' than the original has words of obligation: a fact, a schedule, or a recommendation may have become an obligation (uppercase keywords are checked by integrity.py).
+can-added	reverse	\bcan\b	\bcannot\b|\bcan't\b|\bable\b|\bcapable\b|\bcapability\b|\bpossibl\w*|\b\w+able\b|\b\w+ible\b	The rewrite has more 'can' than the original has words of capability or possibility: 'may' and 'is permitted to' do not license 'can', because permission is not capability.
+always-added	reverse	\balways\b	\bevery\b|\bat all times\b|\bnever\b|\bin all cases\b|\binvariably\b	The rewrite has 'always' where the original has no word of universality: 'always' turns a typical case into a rule without exceptions.
+never-added	reverse	\bnever\b	\bnot\b|\bno\b|\bnone\b|\bcannot\b|\bat no time\b|n't\b	The rewrite has more 'never' than the original has negations: 'never' excludes every case and every time and is stronger than 'not'.
+all-added	reverse	\ball\b	\bevery\b|\bentire\b|\bwhole\b	The rewrite has more 'all' than the original has 'all', 'every', 'entire', or 'whole': 'any' and 'each' are not equivalents ('if any node fails' is not 'if all nodes fail'; 'each' is distributive).
+mandatory-added	reverse	\bmandatory\b	\bcompulsory\b|\bobligat\w*|\brequired\b|\bmust\b|\bshall\b	The original may say 'normative', 'binding', or 'expected': 'mandatory' can be stronger.
+monitor-added	reverse	\bmonitor\w*		The original may say 'supervise', 'oversee', or 'track': 'monitor' changes the authority or the action.
+last-added	reverse	\blast\b	\blatest\b|\bmost recent\b|\bprevious\b	The original may say 'final' or 'current': 'last' gives only a position in an order.
+permanent-added	reverse	\bpermanent\w*	\bforever\b|\birrevocab\w*|\bindefinite\w*	The original may say 'durable' or 'persistent': 'permanent' says that it can never be removed.
+equivalent-added	reverse	\bequivalent\w*	\bequal\w*|\bsame\b	The original may say 'analogous' or 'similar': 'equivalent' is a stronger claim.
+accurate-added	reverse	\baccurate(ly)?\b		The original may say 'exact' or 'precise': 'accurate' is another property.
+know-added	reverse	\bknows?\b|\bknew\b	\baware\b|\bknown\b|\bknowledge\b	The original may say 'learns' or 'observes': 'knows' says that the party already had the fact.
+temporary-added	reverse	\btemporar\w*		The original may say 'interim', 'provisional', or 'placeholder': restore the original word if it names a state.
+independently-added	reverse	\bindependently\b|\bseparately\b		The original may say 'independent' (no relation or control): 'independently' and 'separately' lose that relation.
+clear-added	reverse	\bclear(ly)?\b	\bplain\w*|\bobvious\w*|\bevident\w*	The original may say 'explicit' or 'express': 'clear' is weaker, because a clear statement can be implicit.
+property-added	reverse	\bpropert(y|ies)\b	\battribut\w*|\bfeatures?\b	The original may say 'guarantee' or 'invariant': 'property' is weaker.
+no-person-added	reverse	\bno person\b		The original may say 'nobody', 'no one', or 'no party': 'no person' can leave out organizations and systems.
+include-added	reverse	\binclud(e|es|ed|ing)\b|\bcontain(s|ed|ing)?\b	\bcompris\w*|\bconsist\w*	The original may say 'covers', 'comprises', or 'consists of': 'includes' or 'contains' can change the scope or make a complete list partial.
+use-added	reverse	\bus(e|es|ed|ing)\b	\butili[sz]\w*|\bemploy\w*|\bcall\w*	The original may say 'depends on' or 'relies on': 'uses' loses the condition that one thing needs the other.
+stop-added	reverse	\bstop(s|ped|ping)?\b	\bhalt\w*|\bterminat\w*|\bcease\w*	The original may say 'suspend' (for a time, can resume): 'stop' does not say that it can resume.
+small-added	reverse	\bsmall\b|\blimited\b	\bbound\w*|\bfew\b|\blimits?\b|\blimitation\w*	The original may say 'bounded' (a limit exists): 'small' or 'limited' states a size instead.
+together-added	reverse	\btogether\b	\bjoint\w*|\bboth\b	The original may say 'jointly' (none can act alone): 'together' can mean only at the same time.
+possible-added	reverse	\bpossibl[ey]\b	\bmay\b|\bmight\b|\bcould\b|\bcan\b	The original may say 'expected' or 'probable': 'possible' is weaker.
+validate-added	reverse	\bvalidat\w*		The original may say 'verify': projects define the two differently, and the glossary decides.
+check-added	reverse	\bcheck(s|ed|ing)?\b		The original may say 'ensure' (make certain) or 'verify': 'check' only tests.
+expire-added	reverse	\bexpir\w*		The original may say 'revoked', 'stale', or 'suspended': 'expired' is another state.
+completed-added	reverse	\bcomplet(e|ed|es|ion)\b	\bfinish\w*|\bdone\b	The original may say 'closed': 'completed' says that the work was done.
+sent-added	reverse	\bsent\b|\bsupplied\b|\bprovided\b		The original may say 'delivered' (reached the recipient): 'sent' or 'supplied' does not say that it arrived.
+by-deadline-added	reverse	\bby\s+(?:the\s+)?(?:\d|end\b|start\b|close\b|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|next\b)		The rewrite has more deadlines with 'by': the original may say 'before' (excludes the date) or 'until'.
+when-added	reverse	\bwhen\b	\bwhenever\b|\bonce\b|\bas soon as\b|\bafter\b	The rewrite has more 'when' than the original has words of time: an uncertain condition ('if') may have become an expected event.
+will-added	reverse	(?-i:\bwill\b)	\bplan\w*|\bgoing to\b|\bscheduled\b	The rewrite has more 'will' than the original has words of plan: a binding 'shall' or a present fact may have become a prediction.

@@ -1,16 +1,21 @@
 {
-  "name": "simplified-technical-english",
-  "description": "Makes Claude write and review technical documentation in ASD-STE100 Simplified Technical English: one meaning per word, 20 words per instruction, and findings that cite the rule. An independent project.",
-  "version": "0.1.0",
+  "name": "precise-technical-english",
+  "description": "Makes Claude write, rewrite, and review technical English that a reader understands at the first reading: strict precision rules, coherence rules above the sentence, judgment on legibility, meaning checks at the depth the owner chooses, cell mode for dense table cells, the owner's facts to settle open questions, and findings that cite the rule.",
+  "version": "1.0.0",
   "author": {
     "name": "Marc Molas"
   },
+  "repository": "https://github.com/MarcMolas/precise-technical-english-skill",
   "license": "MIT",
   "keywords": [
     "agent-skills",
     "claude-skills",
     "technical-writing",
     "controlled-language",
-    "simplified-technical-english"
+    "precise-technical-english",
+    "plain-language",
+    "requirements",
+    "documentation-review",
+    "coherence"
   ]
 }

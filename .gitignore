@@ -4,3 +4,9 @@
 
 .DS_Store
 .claude/
+
+# Local, private material (test corpora and results). Never commit it.
+_private/
+
+__pycache__/
+*.pyc

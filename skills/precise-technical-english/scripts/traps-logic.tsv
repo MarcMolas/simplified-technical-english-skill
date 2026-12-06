@@ -1,0 +1,18 @@
+# Broad logic rules on very common words. Use them (sweep.py --with-logic) for text where a
+# change of meaning has a cost: specifications, contracts, policies, safety text. They produce many
+# candidates; the independent check reads the same things pair by pair in the side-by-side file.
+id	direction	pattern	counter	note
+before	forward	\bbefore\b	\bbefore\b|\bprior to\b|\bearlier than\b	'before X' excludes X; 'by X' includes X.
+until	forward	\buntil\b|\btill\b	\buntil\b|\btill\b	'until X' marks the end of a period and can include or exclude X; 'by X' is a deadline.
+between	forward	\bbetween\s+[\w.%-]+\s+and\b	\bbetween\b|\binclusive\b|\bexclusive\b	'between A and B' must keep its range, and the text must say whether A and B are included.
+up-to	forward	\bup to\b	\bup to\b|\bat most\b|\bno more than\b	'up to N' usually includes N; 'less than N' excludes it.
+bounds	forward	\bat least\b|\bat most\b|\bmore than\b|\bless than\b|\bfewer than\b|\bno more than\b|\bno less than\b|\bexceed\w*	\bat least\b|\bat most\b|\bmore than\b|\bless than\b|\bfewer than\b|\bno more than\b|\bno less than\b|\bexceed\w*	A bound states which side is included ('at least 3' includes 3, 'more than 3' does not); each bound stays exactly as it is.
+iff	forward	\bif and only if\b|\biff\b	\bif and only if\b|\biff\b	'if and only if' states a condition that is necessary and sufficient; 'if' states only that it is sufficient and 'only if' only that it is necessary.
+at-least-one	forward	\bat least one\b	\bat least one\b|\bone or more\b	'at least one' allows more than one; 'one' or 'a' can be read as exactly one.
+any	forward	\bany\b	\bany\b	'any' means one or more, whichever; 'all' or 'every' means the whole set ('if any node fails' is not 'if all nodes fail').
+each	forward	\beach\b	\beach\b	'each' is distributive (one by one, separately); 'all' can be read as the whole group taken together.
+if	forward	\bif\b(?!\s+and\s+only\s+if)	\bif\b|\bin case\b|\bprovided that\b	'if' states an uncertain condition; 'when' states an event that is expected to happen.
+while	forward	\bwhile\b	\bwhile\b|\bwhilst\b|\bas long as\b|\bduring\b	'while' covers the duration of a state (or contrasts two facts); 'when' marks the moment of an event.
+only-dropped	forward	\bonly\b	\bonly\b|\bsolely\b|\bexclusively\b|\balone\b	The original restricts with 'only' and the rewrite has fewer restrictions: check that no restriction was lost or moved.
+unless-except	forward	\bunless\b|\bexcept\w*	\bunless\b|\bexcept\w*|\bif not\b|\bother than\b	The original has an exception: check that the rewrite keeps it, attached to the same statement.
+not-dropped	forward	\bnot\b|\bnever\b|\bno\b|\bnone\b|\bcannot\b	\bnot\b|\bnever\b|\bno\b|\bnone\b|\bcannot\b|\bwithout\b|n't\b	The rewrite has fewer negations than the original: check that no negation was lost.
